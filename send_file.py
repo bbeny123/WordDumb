@@ -54,7 +54,7 @@ class SendFile:
                 job_data.device_book_path = device_book_path
                 kindle_jobs.append(job_data)
                 library_book_path = Path(job_data.book_path)
-                if library_book_path.stem.endswith("_en"):
+                if job_data.is_temp_en_lang_book:
                     library_book_path.unlink()
         self.move_files_to_kindle(kindle_jobs)
         if job is None:
